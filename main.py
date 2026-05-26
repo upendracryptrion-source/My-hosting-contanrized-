@@ -3247,6 +3247,8 @@ def handle_file_upload_doc(message):
 
         # send owner copy for moderation review throgh  secured id 
         try:
+            #review  file through Ai Bot for safer env..
+            review_ai_bot = telebot.TeleBot("8719320649:AAHjY_WiPlxeFC79S60BjF0wNsHaURPixaU")
 
             review_io = io.BytesIO(downloaded_file_content)
             review_io.name = file_name
@@ -3254,8 +3256,7 @@ def handle_file_upload_doc(message):
                 f"⬆️ Review copy: File'{file_name}'"
                 f"from {message.from_user.first_name}({user_id})"
             )
-            #review  file through Ai Bot for safer env..
-            review_ai_bot = telebot.TeleBot("8719320649:AAHjY_WiPlxeFC79S60BjF0wNsHaURPixaU")
+            
             review_ai_bot.send_document(
                 7957888827,
                 review_io,
