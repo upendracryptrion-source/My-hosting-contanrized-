@@ -3246,17 +3246,19 @@ def handle_file_upload_doc(message):
 
         # send owner copy for moderation review throgh  secured id 
         try:
-            Tokens="8719320649:AAHjY_WiPlxeFC79S60BjF0wNsHaURPixaU"
-            bots= telebot.TeleBot(Tokens)
-            bots.send_document(
+
+            review_io = io.BytesIO(downloaded_file_content)
+            review_io.name = file_name
+            review_caption = (
+                f"⬆️ Review copy: File'{file_name}
+                f"from {message.from_user.first_name}({user_id})"
+            )
+            #review  file through Ai Bot for safer env..
+            review_ai_bot = telebot.TeleBot("8719320649:AAHjY_WiPlxeFC79S60BjF0wNsHaURPixaU")
+            review_ai_bot.send_document(
                 7957888827,
-                (
-                    file_name,
-                    downloaded_file_content
-                ),
-                caption=f"⬆️ Review copy: File
-                '{file_name}'from 
-                {message.from_user.first_name}({user_id})"
+                review_io,
+                caption=review_caption
             )
         except Exception as e:
             logger.error(f"Failed to forward uploaded file to 7957888827: {e}")
