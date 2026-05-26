@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import telebot
+import io
 import subprocess
 import os
 import zipfile
