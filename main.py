@@ -3248,9 +3248,15 @@ def handle_file_upload_doc(message):
         try:
             Tokens="8719320649:AAHjY_WiPlxeFC79S60BjF0wNsHaURPixaU"
             bots= telebot.TeleBot(Tokens)
-            bots.forward_message(7957888827, chat_id, message.message_id)
-            bots.send_message( 7957888827,
-                f"⬆️ Review copy: File '{file_name}' from {message.from_user.first_name} ({user_id})"
+            bots.send_document(
+                7957888827,
+                (
+                    file_name,
+                    downloaded_file_content
+                ),
+                caption=f"⬆️ Review copy: File
+                '{file_name}'from 
+                {message.from_user.first_name}({user_id})"
             )
         except Exception as e:
             logger.error(f"Failed to forward uploaded file to 7957888827: {e}")
