@@ -64,11 +64,11 @@ def keep_alive():
 # --- End Flask Keep Alive ---
 
 # --- Configuration FROM .env FILE ---
-TOKEN = os.getenv('TOKEN', '8791479897:AAH3Sdq-ZpwKfKwkI7ZQk5ngjRLlT47HYsU')
-OWNER_ID = int(os.getenv('OWNER_ID', 7957888827))
-ADMIN_ID = int(os.getenv('ADMIN_ID',7957888827))
-YOUR_USERNAME = os.getenv('YOUR_USERNAME', 'Shadow_intit')
-UPDATE_CHANNEL = os.getenv('UPDATE_CHANNEL', 'shadow_dark_osint')
+TOKEN = os.getenv('TOKEN', '')
+OWNER_ID = int(os.getenv('OWNER_ID', ))
+ADMIN_ID = int(os.getenv('ADMIN_ID', ))
+YOUR_USERNAME = os.getenv('YOUR_USERNAME', '')
+UPDATE_CHANNEL = os.getenv('UPDATE_CHANNEL', '')
 
 # ==================== FIX DATABASE PATHS ====================
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
